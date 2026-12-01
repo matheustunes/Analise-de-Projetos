@@ -1,0 +1,34 @@
+@startuml
+title MediTech — Sequência de recepção de medição e alerta
+autonumber
+actor "Dispositivo Médico" as Device
+participant "Gateway de Ingestão" as Gateway
+participant "Validador de Mensagens" as Validator
+database "Repositório de Medições" as DB
+participant "Motor de Alertas" as Rules
+participant "Painel Clínico" as UI
+participant "Auditoria" as Audit
+Device -> Gateway : enviar(medição, timestamp, deviceId)
+Gateway -> Validator : validar origem e formato
+alt mensagem válida
+ Validator --> Gateway : válida
+ Gateway -> DB : persistir medição
+ DB --> Gateway : confirmação
+ Gateway -> Rules : avaliar regras configuradas
+ alt condição de alerta identificada
+  Rules -> DB : registrar evento de alerta
+  Rules -> UI : notificar alerta
+  UI --> Rules : alerta apresentado
+  Rules -> Audit : registrar geração do alerta
+ else sem condição de alerta
+  Rules -> Audit : registrar processamento (se aplicável)
+ end
+else mensagem inválida ou dispositivo não autorizado
+ Validator --> Gateway : rejeitar mensagem
+ Gateway -> Audit : registrar falha de validação
+end
+note over Device,UI
+Fluxo proposto para uma implementação futura.
+O protótipo entregue não recebe medições reais.
+end note
+@enduml

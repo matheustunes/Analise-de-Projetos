@@ -1,0 +1,68 @@
+@startuml
+title MediTech — Diagrama de Casos de Uso
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EEF6FF
+  BorderColor #2B78B8
+  ArrowColor #49647D
+}
+skinparam package {
+  BorderColor #B9CADB
+  BackgroundColor #F8FBFE
+}
+actor "Profissional de Saúde" as Health
+actor "Administrador" as Admin
+actor "Técnico de Suporte" as Tech
+actor "Dispositivo Médico\nConectado" as Device
+actor "Sistema EHR" as EHR
+rectangle "MediTech — Sistema de Monitoramento Hospitalar" {
+ package "Monitoramento clínico" {
+  usecase "Visualizar pacientes" as UC1
+  usecase "Consultar sinais vitais" as UC2
+  usecase "Acompanhar dados em tempo real" as UC3
+  usecase "Consultar histórico de medições" as UC4
+  usecase "Gerenciar alertas" as UC5
+  usecase "Reconhecer alerta" as UC6
+ }
+ package "Administração e dispositivos" {
+  usecase "Gerenciar usuários e perfis" as UC7
+  usecase "Cadastrar / consultar dispositivos" as UC8
+  usecase "Verificar conectividade" as UC9
+  usecase "Gerenciar firmware / OTA" as UC10
+  usecase "Registrar auditoria" as UC11
+ }
+ package "Integração externa" {
+  usecase "Sincronizar dados clínicos" as UC12
+  usecase "Validar mensagem recebida" as UC13
+  usecase "Transmitir telemetria e sinais" as UC14
+ }
+}
+Health -- UC1
+Health -- UC2
+Health -- UC3
+Health -- UC4
+Health -- UC5
+Health -- UC6
+Admin -- UC7
+Admin -- UC8
+Admin -- UC11
+Tech -- UC8
+Tech -- UC9
+Tech -- UC10
+Tech -- UC11
+Device -- UC14
+Device -- UC10
+EHR -- UC12
+UC3 .> UC2 : <<include>>
+UC5 .> UC6 : <<include>>
+UC12 .> UC13 : <<include>>
+UC8 .> UC11 : <<include>>
+UC9 .> UC11 : <<include>>
+note bottom of UC14
+Dados e alertas são simulados no protótipo.
+end note
+@enduml

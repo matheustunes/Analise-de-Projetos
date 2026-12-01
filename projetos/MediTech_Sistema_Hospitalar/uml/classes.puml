@@ -1,0 +1,99 @@
+@startuml
+title MediTech — Diagrama de Classes Conceitual
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam class {
+ BackgroundColor #F3F8FE
+ BorderColor #327BB5
+ ArrowColor #50677D
+}
+class Usuario {
+ +id: UUID
+ +nome: String
+ +email: String
+ +perfil: PerfilAcesso
+ +ativo: Boolean
+ +autenticar()
+ +consultarPermissoes()
+}
+class Paciente {
+ +id: UUID
+ +nome: String
+ +dataNascimento: Date
+ +identificadorClinico: String
+ +situacao: String
+ +consultarHistorico()
+}
+class DispositivoMedico {
+ +id: UUID
+ +numeroSerie: String
+ +tipo: String
+ +estadoConexao: EstadoConexao
+ +versaoFirmware: String
+ +enviarTelemetria()
+ +verificarEstado()
+}
+class Medicao {
+ +id: UUID
+ +tipo: String
+ +valor: Decimal
+ +unidade: String
+ +dataHoraColeta: DateTime
+ +dataHoraRecepcao: DateTime
+ +validarIntegridade()
+}
+class Alerta {
+ +id: UUID
+ +categoria: String
+ +prioridade: String
+ +estado: EstadoAlerta
+ +geradoEm: DateTime
+ +reconhecidoEm: DateTime
+ +reconhecer(usuario)
+}
+class EventoAuditoria {
+ +id: UUID
+ +ator: String
+ +acao: String
+ +dataHora: DateTime
+ +resultado: String
+}
+class IntegracaoEHR {
+ +id: UUID
+ +endpoint: String
+ +estado: String
+ +sincronizar()
+ +validarMensagem()
+}
+enum PerfilAcesso {
+ PROFISSIONAL_SAUDE
+ ADMINISTRADOR
+ TECNICO_SUPORTE
+}
+enum EstadoConexao {
+ CONECTADO
+ INSTAVEL
+ DESCONECTADO
+}
+enum EstadoAlerta {
+ PENDENTE
+ RECONHECIDO
+ RESOLVIDO
+}
+Paciente "1" -- "0..*" Medicao : possui
+DispositivoMedico "1" -- "0..*" Medicao : produz
+Paciente "0..1" -- "0..*" DispositivoMedico : associação operacional
+Paciente "1" -- "0..*" Alerta : relacionado a
+DispositivoMedico "0..1" -- "0..*" Alerta : origem
+Usuario "1" -- "0..*" EventoAuditoria : executa
+IntegracaoEHR ..> Paciente : troca dados
+IntegracaoEHR ..> Medicao : sincroniza
+Usuario --> PerfilAcesso
+DispositivoMedico --> EstadoConexao
+Alerta --> EstadoAlerta
+note bottom
+Modelo conceitual de referência; tipos e cardinalidades
+devem ser validados durante o projeto detalhado.
+end note
+@enduml

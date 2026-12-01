@@ -1,0 +1,22 @@
+@startuml
+title MediTech — Atividade de reconhecimento de alerta
+start
+:Receber evento do motor de regras;
+:Registrar alerta com paciente,\ndispositivo e horário;
+:Exibir alerta no painel;
+if (Usuário autorizado reconhece?) then (Sim)
+ :Registrar usuário e horário do reconhecimento;
+ :Atualizar estado para RECONHECIDO;
+ :Registrar evento de auditoria;
+ if (Situação clínica resolvida?) then (Conforme fluxo clínico)
+  :Registrar resolução conforme procedimento autorizado;
+ else (Não)
+  :Manter alerta em acompanhamento;
+  :Aplicar escalonamento previsto, se necessário;
+ endif
+else (Não)
+ :Manter alerta pendente;
+ :Verificar regra de escalonamento;
+endif
+stop
+@enduml

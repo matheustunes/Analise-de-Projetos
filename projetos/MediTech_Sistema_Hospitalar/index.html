@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MediTech — plataforma demonstrativa de monitoramento hospitalar.">
+  <title>MediTech | Monitoramento Hospitalar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="currentColor" opacity=".14"/><path d="M24 10v28M10 24h28" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div><strong>MediTech</strong><span>MONITORAMENTO CLÍNICO</span></div>
+      </div>
+      <div class="workspace-label">ESPAÇO HOSPITALAR</div>
+      <nav class="nav-list" aria-label="Navegação principal">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span><span>Visão geral</span></button>
+        <button class="nav-item" data-page="patients"><span class="nav-icon">♙</span><span>Pacientes</span><span class="nav-count" id="patientNavCount">8</span></button>
+        <button class="nav-item" data-page="monitoring"><span class="nav-icon">⌁</span><span>Monitoramento</span></button>
+        <button class="nav-item" data-page="devices"><span class="nav-icon">▣</span><span>Dispositivos</span><span class="nav-count" id="deviceNavCount">12</span></button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">♧</span><span>Alertas</span><span class="nav-count danger-count" id="alertNavCount">3</span></button>
+        <div class="nav-divider"></div>
+        <div class="workspace-label">ADMINISTRAÇÃO</div>
+        <button class="nav-item" data-page="integration"><span class="nav-icon">⇄</span><span>Integrações EHR</span></button>
+        <button class="nav-item" data-page="security"><span class="nav-icon">◈</span><span>Segurança e auditoria</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="pulse-dot"></span><div><strong>Sistema operacional</strong><small>Última verificação: agora</small></div></div>
+        <button class="profile-mini" id="profileButton"><span class="avatar">AC</span><span><strong id="sidebarUser">Ana Costa</strong><small>Profissional de saúde</small></span><span class="chevron">⌄</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Hospital Central</span><span class="crumb-slash">/</span><strong id="crumbCurrent">Visão geral</strong></div>
+        <div class="topbar-actions">
+          <div class="live-indicator"><span class="pulse-dot"></span> Atualização simulada</div>
+          <button class="icon-button notification-button" id="topAlertButton" aria-label="Ver alertas">♧<i id="topAlertDot"></i></button>
+          <div class="top-user"><span class="avatar">AC</span><div><strong>Ana Costa</strong><small>Unidade de Terapia Intensiva</small></div></div>
+        </div>
+      </header>
+      <section class="page-content" id="pageContent">
+        <div class="page-heading">
+          <div><div class="eyebrow">QUARTA-FEIRA, 28 DE OUTUBRO DE 2026</div><h1>Visão geral</h1><p>Acompanhe o estado dos pacientes e dos dispositivos conectados.</p></div>
+          <div class="heading-actions"><button class="btn btn-secondary" id="exportReport">⇩ Exportar relatório</button><button class="btn btn-primary" id="newPatientBtn">＋ Novo paciente</button></div>
+        </div>
+        <div class="demo-banner"><span class="demo-icon">ⓘ</span><span><strong>Ambiente demonstrativo.</strong> Os pacientes, sinais vitais e alertas são dados fictícios; não utilize para decisões clínicas reais.</span><button id="dismissBanner" aria-label="Fechar aviso">×</button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Pacientes monitorados</span><span class="metric-icon blue">♙</span></div><div class="metric-value" id="metricPatients">08</div><div class="metric-foot"><span class="status-dot green"></span> Todos os leitos cadastrados</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Dispositivos conectados</span><span class="metric-icon teal">▣</span></div><div class="metric-value" id="metricDevices">10<span class="metric-suffix">/12</span></div><div class="metric-foot"><span class="positive">83,3%</span> de disponibilidade simulada</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Alertas ativos</span><span class="metric-icon coral">♧</span></div><div class="metric-value" id="metricAlerts">03</div><div class="metric-foot"><span class="status-dot red"></span> Requerem avaliação da equipe</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Integração EHR</span><span class="metric-icon purple">⇄</span></div><div class="metric-value">98,6<span class="metric-suffix">%</span></div><div class="metric-foot"><span class="status-dot green"></span> Sincronização simulada</div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel vitals-panel">
+            <div class="panel-heading"><div><h2>Monitoramento em tempo real</h2><p>Leitos prioritários · dados ilustrativos</p></div><button class="text-button" data-goto="monitoring">Ver monitoramento →</button></div>
+            <div class="vitals-toolbar"><div class="segmented" id="vitalSegment"><button class="selected" data-vital="hr">Frequência cardíaca</button><button data-vital="spo2">SpO₂</button><button data-vital="temp">Temperatura</button></div><span class="chart-legend"><i></i> Últimos 60 min</span></div>
+            <div class="chart-summary"><div><span class="summary-label" id="chartLabel">Frequência cardíaca média</span><strong id="chartValue">82 <small>bpm</small></strong></div><span class="chart-range" id="chartRange">Faixa ilustrativa: 60–100 bpm</span></div>
+            <div class="chart-wrap"><svg id="vitalsChart" viewBox="0 0 700 205" preserveAspectRatio="none" role="img" aria-label="Gráfico ilustrativo de sinais vitais"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b83d5" stop-opacity=".22"/><stop offset="100%" stop-color="#2b83d5" stop-opacity="0"/></linearGradient></defs><g id="chartGrid"></g><path id="chartArea" d="" fill="url(#chartFill)"></path><path id="chartLine" d="" fill="none" stroke="#2783d5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><g id="chartPoints"></g></svg></div>
+            <div class="chart-xlabels"><span>−60 min</span><span>−45 min</span><span>−30 min</span><span>−15 min</span><span>Agora</span></div>
+          </section>
+          <section class="panel alerts-panel">
+            <div class="panel-heading"><div><h2>Alertas que exigem atenção</h2><p>Eventos não reconhecidos</p></div><button class="text-button" data-goto="alerts">Ver todos →</button></div>
+            <div class="alert-list" id="dashboardAlerts"></div>
+            <div class="panel-footer"><span class="status-dot red"></span> <span id="alertFooterText">3 alertas pendentes de confirmação</span></div>
+          </section>
+          <section class="panel patients-panel">
+            <div class="panel-heading"><div><h2>Pacientes monitorados</h2><p>Resumo dos leitos ativos</p></div><button class="text-button" data-goto="patients">Ver pacientes →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Paciente / Leito</th><th>FC</th><th>SpO₂</th><th>Estado</th><th></th></tr></thead><tbody id="dashboardPatients"></tbody></table></div>
+          </section>
+          <section class="panel devices-panel">
+            <div class="panel-heading"><div><h2>Estado dos dispositivos</h2><p>Conectividade dos equipamentos</p></div><button class="text-button" data-goto="devices">Gerenciar →</button></div>
+            <div class="device-health"><div class="donut" id="deviceDonut"><div><strong id="donutPercent">83%</strong><small>conectados</small></div></div><div class="device-breakdown"><div><span><i class="legend-dot green"></i> Conectados</span><strong id="connectedCount">10</strong></div><div><span><i class="legend-dot amber"></i> Atenção</span><strong id="warningCount">1</strong></div><div><span><i class="legend-dot gray"></i> Desconectados</span><strong id="offlineCount">1</strong></div></div></div>
+            <div class="device-note"><span class="status-dot green"></span> Última sincronização há menos de 1 min</div>
+          </section>
+        </div>
+        <footer class="app-footer"><span>© 2026 MediTech · Projeto acadêmico demonstrativo</span><span>Versão 1.0.0 · Dados simulados</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><div><span class="eyebrow" id="modalEyebrow">MEDITECH</span><h2 id="modalTitle">Novo paciente</h2></div><button class="icon-button" id="closeModal" aria-label="Fechar">×</button></div><div id="modalBody"></div></section></div>
+  <script src="app.js"></script>
+</body>
+</html>
